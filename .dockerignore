@@ -1,0 +1,8 @@
+**
+!addons/**
+!conf/**
+addons/**/.git
+addons/**/.github
+addons/*/test
+addons/clients/*/test
+addons/**/__pycache__
