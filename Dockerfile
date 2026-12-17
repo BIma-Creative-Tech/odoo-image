@@ -6,6 +6,11 @@ ARG ODOO_IMAGE=odoo:20.0-20261215@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9
 
 FROM ${ODOO_IMAGE} AS base
 USER root
+# OS security updates published after the pinned upstream digest (Trivy gate: fixed HIGH/CRITICAL).
+# hadolint ignore=DL3005
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade --no-install-recommends \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 # Python deps of the platform modules missing from the official image (pure-Python wheels, pinned by hash).
 # Separate --target + PYTHONPATH (as on 19, ADR 0015): h11 0.16 intentionally shadows the image's 0.14.
 COPY addons/platform/requirements.txt /tmp/platform-requirements.txt
