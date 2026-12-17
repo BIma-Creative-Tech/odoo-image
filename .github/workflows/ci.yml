@@ -150,14 +150,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ACTOR: ${{ github.actor }}
         run: |
+          failed=0
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           for s in $SUFFIXES; do
             docker tag "odoo-base:ci-${SHORT}" "${IMAGE_BASE}:${s}"
             docker tag "odoo-pool:ci-${SHORT}" "${IMAGE_POOL}:${s}"
-            docker push --quiet "${IMAGE_BASE}:${s}"
-            docker push --quiet "${IMAGE_POOL}:${s}"
+            # pool first: a package name already owned elsewhere then shows up per image
+            docker push --quiet "${IMAGE_POOL}:${s}" || { echo "push failed: ${IMAGE_POOL}" >&2; failed=1; }
+            docker push --quiet "${IMAGE_BASE}:${s}" || { echo "push failed: ${IMAGE_BASE}" >&2; failed=1; }
           done
           for img in "$IMAGE_BASE" "$IMAGE_POOL"; do
-            docker image inspect --format '{{index .RepoDigests 0}}' "${img}:${ODOO_SERIES}-sha-${SHORT}"
+            docker image inspect --format '{{index .RepoDigests 0}}' "${img}:${ODOO_SERIES}-sha-${SHORT}" || true
           done
           docker logout ghcr.io
+          exit "$failed"
