@@ -21,7 +21,7 @@ RUN python3 -m pip install --quiet --no-cache-dir --root-user-action=ignore --no
 COPY addons/shared /opt/odoo/addons/shared
 COPY addons/platform /opt/odoo/addons/platform
 # BCTOne product modules (odoo-addons-bctone, converted from athera-odoo-shared); for new BCTOne tenants only
-COPY addons/bctone /opt/odoo/addons/bctone
+COPY addons/bctone/addons /opt/odoo/addons/bctone
 COPY --chmod=0644 conf/odoo.base.conf /etc/odoo/odoo.conf
 ENV PYTHONPATH=/opt/odoo/pylib
 USER odoo
