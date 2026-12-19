@@ -1,0 +1,6 @@
+# BCTOne tenant superset (own throw-away DB): platform glue + every odoo-addons-bctone module. Never with custom_accounting_*.
+l10n_id sh_auth_oidc sh_dbfilter_header sh_bct_tenant_agent bctone_brand
+bctone_3pl bctone_account_deferred bctone_account_followup bctone_accounting bctone_accounting_reports bctone_approvals
+bctone_approvals_account bctone_approvals_hr bctone_approvals_purchase bctone_asset bctone_bank_reconcile bctone_bank_statement_import
+bctone_budget bctone_finance bctone_finance_accounting bctone_finance_reports bctone_fnb bctone_gl_tb
+bctone_helpdesk bctone_l10n_id_pph_final bctone_l10n_id_reports bctone_laundry bctone_retail
