@@ -4,7 +4,7 @@ Odoo 20 images with addons baked in (platform blueprint §1.2/§1.4, PLAN P3). B
 
 | Image | Target | Contents |
 |---|---|---|
-| `ghcr.io/bima-creative-tech/odoo` | `base` | `odoo:20.0` (digest-pinned) + `shared` + `platform` (athera) addons + platform Python deps (`/opt/odoo/pylib`) |
+| `ghcr.io/bima-creative-tech/odoo` | `base` | `odoo:20.0` (digest-pinned) + `shared` + `platform` (athera) + `bctone` (BCTOne, new tenants only) addons + platform Python deps (`/opt/odoo/pylib`) |
 | `ghcr.io/bima-creative-tech/odoo-pool` | `pool` | base + client addons of pool-a (`clients/expomedia`) |
 
 Tags: push to `main` → `20.0-sha-<12>`; tag `vX.Y.Z` (must equal `VERSION`) → also `20.0-X.Y.Z`.
@@ -18,7 +18,7 @@ then open a PR here that bumps the commit. CI checks out the repos with read-onl
 Module tests run in the addon repos themselves (`odoo20-tests` workflows).
 
 ## Paths inside the image
-- addons: `/opt/odoo/addons/{shared,platform,clients/expomedia}` (not `/mnt/extra-addons`, which is a `VOLUME` in the official image)
+- addons: `/opt/odoo/addons/{shared,platform,bctone,clients/expomedia}` (not `/mnt/extra-addons`, which is a `VOLUME` in the official image)
 - default `/etc/odoo/odoo.conf` sets `addons_path` only; each instance mounts its own config.
 - runs as `odoo` (100:101); `PYTHONPATH=/opt/odoo/pylib`.
 

@@ -97,6 +97,14 @@ jobs:
           path: addons/platform
           ssh-key: ${{ secrets.ATHERA_DEPLOY_KEY }}
           persist-credentials: false
+      - name: checkout bctone
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.lock.outputs.bctone_repo }}
+          ref: ${{ steps.lock.outputs.bctone_sha }}
+          path: addons/bctone
+          ssh-key: ${{ secrets.BCTONE_DEPLOY_KEY }}
+          persist-credentials: false
       - name: checkout clients/expomedia
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -131,6 +139,10 @@ jobs:
         env:
           SHORT: ${{ steps.tags.outputs.short }}
         run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-base.txt
+      - name: smoke base (BCTOne tenant set, own DB — never mixed with custom_accounting_*)
+        env:
+          SHORT: ${{ steps.tags.outputs.short }}
+        run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-bctone.txt
       - name: smoke pool (install expomedia_prod set)
         env:
           SHORT: ${{ steps.tags.outputs.short }}
