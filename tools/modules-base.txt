@@ -1,5 +1,5 @@
 # Base image: shared + platform modules as installed on the tenants (expomedia_prod set without cl_*).
-sh_auth_oidc sh_dbfilter_header
+sh_auth_oidc sh_dbfilter_header bctone_brand
 custom_account_ee_features custom_accounting_asset custom_accounting_full custom_accounting_menu 
 custom_accounting_recurring custom_accounting_reports custom_adapter_framework custom_ai_bridge 
 custom_approval_engine custom_attendance custom_barcode custom_bast custom_core custom_coretax custom_coretax_bupot 

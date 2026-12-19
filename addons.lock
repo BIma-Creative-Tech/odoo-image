@@ -1,5 +1,5 @@
 # Addons baked into the images: <path under addons/> <GitHub repo> <commit on branch 20.0>
 # Bump = PR that changes a commit here (CI installs the full pool module set before anything is pushed).
 shared bctech-adm/odoo-addons-shared 25b3810362493b4b3abdf56fac6fd1dec968c00b
-platform BIma-Creative-Tech/odoo-addons-athera 57405cd8ef0a37b55376be781d6f04e7514f8a2d
+platform BIma-Creative-Tech/odoo-addons-athera c7058256f99207737b0c47f0b64c308a63866799
 clients/expomedia BIma-Creative-Tech/odoo-addons-expomedia 281b6be7e01fcf88c5e2b9d7df058f111575c897
