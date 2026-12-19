@@ -2,4 +2,4 @@
 # Bump = PR that changes a commit here (CI installs the full pool module set before anything is pushed).
 shared bctech-adm/odoo-addons-shared 25b3810362493b4b3abdf56fac6fd1dec968c00b
 platform BIma-Creative-Tech/odoo-addons-athera 01f98a04ee4c51924a52cae4fdc490fe6d0d2aa8
-clients/expomedia BIma-Creative-Tech/odoo-addons-expomedia 33cd279d7129e46bd25f924258770c47a5589e9e
+clients/expomedia BIma-Creative-Tech/odoo-addons-expomedia 281b6be7e01fcf88c5e2b9d7df058f111575c897
