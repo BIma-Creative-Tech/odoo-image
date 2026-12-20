@@ -151,7 +151,7 @@ jobs:
         env:
           SHORT: ${{ steps.tags.outputs.short }}
         run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-bctone.txt
-      - name: smoke base (association set: bctone_assoc_* + iami_profile, own DB)
+      - name: smoke base (association set, bctone_assoc_* + iami_profile, own DB)
         env:
           SHORT: ${{ steps.tags.outputs.short }}
         run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-assoc.txt
