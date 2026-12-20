@@ -1,0 +1,5 @@
+# Association tenant set (own throw-away DB): platform glue + every odoo-addons-bctone-assoc module.
+l10n_id sh_auth_oidc sh_dbfilter_header bctone_brand
+bctone_assoc_membership bctone_assoc_entitlement bctone_assoc_commerce bctone_assoc_promo bctone_assoc_institution
+bctone_assoc_media bctone_assoc_learning bctone_assoc_learning_community bctone_assoc_credential bctone_assoc_cpd
+bctone_assoc_event bctone_assoc_exam bctone_assoc_tryout bctone_assoc_portal bctone_assoc_dashboard iami_profile
