@@ -6,7 +6,7 @@
 #   ghcr.io/bima-creative-tech/odoo-pool  (target pool)  base + client addons of pool-a (expomedia)
 # Tags: push to main → :20.0-sha-<12>; tag vX.Y.Z (= VERSION) → also :20.0-X.Y.Z
 # Addons come from addons.lock, checked out with read-only deploy keys "odoo-image-ci (ro)"
-# (secrets SHARED_DEPLOY_KEY / ATHERA_DEPLOY_KEY / BCTONE_DEPLOY_KEY / ASSOC_DEPLOY_KEY / EXPOMEDIA_DEPLOY_KEY).
+# (secrets SHARED_DEPLOY_KEY / ATHERA_DEPLOY_KEY / BCTONE_DEPLOY_KEY / ASSOC_DEPLOY_KEY / JOBRENT_DEPLOY_KEY / EXPOMEDIA_DEPLOY_KEY).
 name: ci
 
 on:
@@ -113,6 +113,14 @@ jobs:
           path: addons/assoc
           ssh-key: ${{ secrets.ASSOC_DEPLOY_KEY }}
           persist-credentials: false
+      - name: checkout jobrent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ steps.lock.outputs.jobrent_repo }}
+          ref: ${{ steps.lock.outputs.jobrent_sha }}
+          path: addons/jobrent
+          ssh-key: ${{ secrets.JOBRENT_DEPLOY_KEY }}
+          persist-credentials: false
       - name: checkout clients/expomedia
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -155,6 +163,10 @@ jobs:
         env:
           SHORT: ${{ steps.tags.outputs.short }}
         run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-assoc.txt
+      - name: smoke base (service+equipment set, bctone_jobrent* + javastunt_profile, own DB)
+        env:
+          SHORT: ${{ steps.tags.outputs.short }}
+        run: tools/smoke-test.sh "odoo-base:ci-${SHORT}" tools/modules-jobrent.txt
       - name: smoke pool (install expomedia_prod set)
         env:
           SHORT: ${{ steps.tags.outputs.short }}

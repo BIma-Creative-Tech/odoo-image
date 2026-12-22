@@ -1,0 +1,3 @@
+# Service + equipment tenant set (own throw-away DB): BCTOne finance stack + every odoo-addons-bctone-jobrent module.
+l10n_id sh_auth_oidc sh_dbfilter_header bctone_brand bctone_finance bctone_accounting
+bctone_jobrent bctone_jobrent_sale bctone_jobrent_public bctone_jobrent_dashboard javastunt_profile
